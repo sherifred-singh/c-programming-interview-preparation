@@ -360,48 +360,70 @@ int main(void)
     17: {
         "folder_name": "Day-17-Zero-Copy-Packet-Parsing",
         "title": "Day 17: String & Packet Parsing without Heap",
-        "overview": "Zero-copy reentrant packet tokenization (strtok_r) for telemetry commands like 'R2,AUTO,1,120'.",
+        "overview": "Zero-copy reentrant packet tokenization in pure ISO C99 for telemetry commands like 'R2,AUTO,1,120'.",
         "programs": [
             {
                 "filename": "01_packet_parser.c",
                 "focus": "In-Place Reentrant Telemetry Parser",
                 "time_complexity": "O(N) linear scan",
                 "space_complexity": "O(1) zero heap",
-                "insight": "Standard strtok() uses a global static pointer, making it unsafe for multi-threaded or interrupt environments. Always use strtok_r()!",
-                "follow_up_q": "Why does strtok_r() modify the source string?",
+                "insight": "Standard strtok() uses a global static pointer, making it unsafe for multi-threaded or interrupt environments. Always use a reentrant tokenizer with an explicit state pointer!",
+                "follow_up_q": "Why does a reentrant zero-copy tokenizer modify the source string?",
                 "follow_up_a": "It inserts null-terminators ('\\0') in place of delimiters to allow zero-copy string references without allocating new memory.",
                 "code": r'''/*
  * ============================================================================
- * Problem: Zero-Heap Packet Tokenization
+ * Problem: Zero-Heap Packet Tokenization (Strict ISO C99)
  * ============================================================================
  */
 
 #include <stdio.h>
 #include <string.h>
-#include <stdlib.h>
+
+static char *embedded_strtok_r(char *str, char delim, char **saveptr)
+{
+    char *start;
+    char *sep;
+
+    if (str != NULL) {
+        *saveptr = str;
+    }
+    start = *saveptr;
+    if (start == NULL || *start == '\0') {
+        return NULL;
+    }
+
+    sep = strchr(start, delim);
+    if (sep != NULL) {
+        *sep = '\0';
+        *saveptr = sep + 1;
+    } else {
+        *saveptr = NULL;
+    }
+    return start;
+}
 
 static void parse_relay_command(char *packet)
 {
     char *saveptr = NULL;
-    char *token = strtok_r(packet, ",", &saveptr);
+    char *token = embedded_strtok_r(packet, ',', &saveptr);
     if (!token) return;
 
     printf(" - Relay ID : %s\n", token);
 
-    token = strtok_r(NULL, ",", &saveptr);
+    token = embedded_strtok_r(NULL, ',', &saveptr);
     if (token) printf(" - Mode     : %s\n", token);
 
-    token = strtok_r(NULL, ",", &saveptr);
+    token = embedded_strtok_r(NULL, ',', &saveptr);
     if (token) printf(" - State    : %s\n", token);
 
-    token = strtok_r(NULL, ",", &saveptr);
+    token = embedded_strtok_r(NULL, ',', &saveptr);
     if (token) printf(" - Delay (s): %s\n", token);
 }
 
 int main(void)
 {
-    printf("=== Day 17: Reentrant Zero-Copy Packet Tokenizer ===\n\n");
     char cmd[] = "R2,AUTO,1,120";
+    printf("=== Day 17: Reentrant Zero-Copy Packet Tokenizer ===\n\n");
     printf("Parsing command string: \"%s\"\n", cmd);
     parse_relay_command(cmd);
     return 0;
