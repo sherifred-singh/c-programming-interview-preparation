@@ -46,8 +46,8 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 | **[Day 15](./Day-15-Finite-State-Machines/)** | **Finite State Machines (FSM)** | Table-driven transition matrices vs switch-case, deterministic event dispatch | ✅ Complete (1 Program) |
 | **[Day 16](./Day-16-Memory-Pools-Heap-Avoidance/)** | **Memory Pools & Dynamic Heap Avoidance** | Fixed-size block allocators, avoiding heap fragmentation and non-deterministic `malloc` | ✅ Complete (1 Program) |
 | **[Day 17](./Day-17-Zero-Copy-Packet-Parsing/)** | **String & Packet Parsing without Heap** | Reentrant tokenizers (`strtok_r`), zero-copy frame slicing, checksum validation | ✅ Complete (1 Program) |
-| **Day 18** | **FreeRTOS Task Mechanics & TCB** | Task states, priority preemptive scheduling, stack watermarking (`uxTaskGetStackHighWaterMark`) | ⏳ Next Up |
-| **Day 19** | **FreeRTOS Synchronization: Mutex vs Semaphore** | Priority Inversion, Priority Inheritance protocol, binary vs counting semaphores | ⏳ Upcoming |
+| **[Day 18](./Day-18-FreeRTOS-Task-Mechanics/)** | **FreeRTOS Task Mechanics & TCB** | Task states, priority preemptive scheduling, stack watermarking (`uxTaskGetStackHighWaterMark`) | ✅ Complete (1 Program) |
+| **Day 19** | **FreeRTOS Synchronization: Mutex vs Semaphore** | Priority Inversion, Priority Inheritance protocol, binary vs counting semaphores | ⏳ Next Up |
 | **Day 20** | **FreeRTOS Queues & ISR Context Rules** | `xQueueSendFromISR`, yield from ISR flag, deferred interrupt processing (bottom halves) | ⏳ Upcoming |
 | **Day 21** | **System Architecture & Safety Interlocks** | Break-before-make interlocks, capacitive power-fail brownout flush, fault latches | ⏳ Upcoming |
 
@@ -177,6 +177,12 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 
 ### Day 17 — String & Packet Parsing without Heap
 1. **`01_packet_parser.c`** — In-Place Reentrant Telemetry Parser. Standard strtok() uses a global static pointer, making it unsafe for multi-threaded or interrupt environments. Always use a reentrant tokenizer with an explicit state pointer!
+
+---
+
+
+### Day 18 — FreeRTOS Task Mechanics & TCB
+1. **`01_task_state_machine.c`** — Task State Architecture (Running, Ready, Blocked, Suspended). In FreeRTOS, tasks in the Blocked state consume 0% CPU time while awaiting a timer or event.
 
 ---
 
