@@ -47,8 +47,8 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 | **[Day 16](./Day-16-Memory-Pools-Heap-Avoidance/)** | **Memory Pools & Dynamic Heap Avoidance** | Fixed-size block allocators, avoiding heap fragmentation and non-deterministic `malloc` | ✅ Complete (1 Program) |
 | **[Day 17](./Day-17-Zero-Copy-Packet-Parsing/)** | **String & Packet Parsing without Heap** | Reentrant tokenizers (`strtok_r`), zero-copy frame slicing, checksum validation | ✅ Complete (1 Program) |
 | **[Day 18](./Day-18-FreeRTOS-Task-Mechanics/)** | **FreeRTOS Task Mechanics & TCB** | Task states, priority preemptive scheduling, stack watermarking (`uxTaskGetStackHighWaterMark`) | ✅ Complete (1 Program) |
-| **Day 19** | **FreeRTOS Synchronization: Mutex vs Semaphore** | Priority Inversion, Priority Inheritance protocol, binary vs counting semaphores | ⏳ Next Up |
-| **Day 20** | **FreeRTOS Queues & ISR Context Rules** | `xQueueSendFromISR`, yield from ISR flag, deferred interrupt processing (bottom halves) | ⏳ Upcoming |
+| **[Day 19](./Day-19-FreeRTOS-Mutex-Vs-Semaphore/)** | **FreeRTOS Synchronization: Mutex vs Semaphore** | Priority Inversion, Priority Inheritance protocol, binary vs counting semaphores | ✅ Complete (1 Program) |
+| **Day 20** | **FreeRTOS Queues & ISR Context Rules** | `xQueueSendFromISR`, yield from ISR flag, deferred interrupt processing (bottom halves) | ⏳ Next Up |
 | **Day 21** | **System Architecture & Safety Interlocks** | Break-before-make interlocks, capacitive power-fail brownout flush, fault latches | ⏳ Upcoming |
 
 ### 🚀 Week 4: Advanced Scenarios & Offer Conversion (Days 22 – 30)
@@ -183,6 +183,12 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 
 ### Day 18 — FreeRTOS Task Mechanics & TCB
 1. **`01_task_state_machine.c`** — Task State Architecture (Running, Ready, Blocked, Suspended). In FreeRTOS, tasks in the Blocked state consume 0% CPU time while awaiting a timer or event.
+
+---
+
+
+### Day 19 — FreeRTOS Synchronization: Mutex vs Semaphore
+1. **`01_priority_inversion.c`** — Priority Inversion and Priority Inheritance Demonstration. A Mutex has ownership and implements Priority Inheritance. A Binary Semaphore has NO ownership and does NOT prevent priority inversion!
 
 ---
 
