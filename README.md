@@ -48,8 +48,8 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 | **[Day 17](./Day-17-Zero-Copy-Packet-Parsing/)** | **String & Packet Parsing without Heap** | Reentrant tokenizers (`strtok_r`), zero-copy frame slicing, checksum validation | ✅ Complete (1 Program) |
 | **[Day 18](./Day-18-FreeRTOS-Task-Mechanics/)** | **FreeRTOS Task Mechanics & TCB** | Task states, priority preemptive scheduling, stack watermarking (`uxTaskGetStackHighWaterMark`) | ✅ Complete (1 Program) |
 | **[Day 19](./Day-19-FreeRTOS-Mutex-Vs-Semaphore/)** | **FreeRTOS Synchronization: Mutex vs Semaphore** | Priority Inversion, Priority Inheritance protocol, binary vs counting semaphores | ✅ Complete (1 Program) |
-| **Day 20** | **FreeRTOS Queues & ISR Context Rules** | `xQueueSendFromISR`, yield from ISR flag, deferred interrupt processing (bottom halves) | ⏳ Next Up |
-| **Day 21** | **System Architecture & Safety Interlocks** | Break-before-make interlocks, capacitive power-fail brownout flush, fault latches | ⏳ Upcoming |
+| **[Day 20](./Day-20-FreeRTOS-Queues-And-ISR-Rules/)** | **FreeRTOS Queues & ISR Context Rules** | `xQueueSendFromISR`, yield from ISR flag, deferred interrupt processing (bottom halves) | ✅ Complete (1 Program) |
+| **Day 21** | **System Architecture & Safety Interlocks** | Break-before-make interlocks, capacitive power-fail brownout flush, fault latches | ⏳ Next Up |
 
 ### 🚀 Week 4: Advanced Scenarios & Offer Conversion (Days 22 – 30)
 | Module | Topic Focus | Key Concepts & Hardware Insights | Status |
@@ -189,6 +189,12 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 
 ### Day 19 — FreeRTOS Synchronization: Mutex vs Semaphore
 1. **`01_priority_inversion.c`** — Priority Inversion and Priority Inheritance Demonstration. A Mutex has ownership and implements Priority Inheritance. A Binary Semaphore has NO ownership and does NOT prevent priority inversion!
+
+---
+
+
+### Day 20 — FreeRTOS Queues & ISR Context Rules
+1. **`01_queue_from_isr_pattern.c`** — xQueueSendFromISR and Deferred Interrupt Processing Pattern. Never call blocking FreeRTOS APIs (e.g. xQueueSend) inside an ISR. Always use the non-blocking FromISR variant with portYIELD_FROM_ISR().
 
 ---
 
