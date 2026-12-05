@@ -49,12 +49,12 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 | **[Day 18](./Day-18-FreeRTOS-Task-Mechanics/)** | **FreeRTOS Task Mechanics & TCB** | Task states, priority preemptive scheduling, stack watermarking (`uxTaskGetStackHighWaterMark`) | ✅ Complete (1 Program) |
 | **[Day 19](./Day-19-FreeRTOS-Mutex-Vs-Semaphore/)** | **FreeRTOS Synchronization: Mutex vs Semaphore** | Priority Inversion, Priority Inheritance protocol, binary vs counting semaphores | ✅ Complete (1 Program) |
 | **[Day 20](./Day-20-FreeRTOS-Queues-And-ISR-Rules/)** | **FreeRTOS Queues & ISR Context Rules** | `xQueueSendFromISR`, yield from ISR flag, deferred interrupt processing (bottom halves) | ✅ Complete (1 Program) |
-| **Day 21** | **System Architecture & Safety Interlocks** | Break-before-make interlocks, capacitive power-fail brownout flush, fault latches | ⏳ Next Up |
+| **[Day 21](./Day-21-Safety-Interlocks-Architecture/)** | **System Architecture & Safety Interlocks** | Break-before-make interlocks, capacitive power-fail brownout flush, fault latches | ✅ Complete (1 Program) |
 
 ### 🚀 Week 4: Advanced Scenarios & Offer Conversion (Days 22 – 30)
 | Module | Topic Focus | Key Concepts & Hardware Insights | Status |
 | :---: | :--- | :--- | :---: |
-| **Day 22** | **Bootloader Fundamentals & Vector Relocation** | Flash dual-banking, vector table offset (`SCB->VTOR`), application jump validation | ⏳ Upcoming |
+| **Day 22** | **Bootloader Fundamentals & Vector Relocation** | Flash dual-banking, vector table offset (`SCB->VTOR`), application jump validation | ⏳ Next Up |
 | **Day 23** | **Watchdog Timers (IWDG / WWDG) & Brown-Out Reset** | Independent vs window watchdog, windowed kicking loops, brown-out voltage trips | ⏳ Upcoming |
 | **Day 24** | **Direct Memory Access (DMA) & Double Buffering** | Ping-pong buffer architectures, DMA transfer complete interrupts, cache coherency | ⏳ Upcoming |
 | **Day 25** | **CAN 2.0B Controller & Automotive Telemetry** | 11-bit vs 29-bit identifiers, bit timing, acceptance filters, bus-off auto recovery | ⏳ Upcoming |
@@ -195,6 +195,12 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 
 ### Day 20 — FreeRTOS Queues & ISR Context Rules
 1. **`01_queue_from_isr_pattern.c`** — xQueueSendFromISR and Deferred Interrupt Processing Pattern. Never call blocking FreeRTOS APIs (e.g. xQueueSend) inside an ISR. Always use the non-blocking FromISR variant with portYIELD_FROM_ISR().
+
+---
+
+
+### Day 21 — System Architecture & Safety Interlocks
+1. **`01_break_before_make.c`** — Break-Before-Make Contact Interlocking State Machine. When switching high-power contactors (e.g. Mains to Generator), an uncommanded overlapping arc causes a dead phase-to-phase short. Enforce a 2.0s dead-time delay!
 
 ---
 
