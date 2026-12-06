@@ -54,8 +54,8 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 ### 🚀 Week 4: Advanced Scenarios & Offer Conversion (Days 22 – 30)
 | Module | Topic Focus | Key Concepts & Hardware Insights | Status |
 | :---: | :--- | :--- | :---: |
-| **Day 22** | **Bootloader Fundamentals & Vector Relocation** | Flash dual-banking, vector table offset (`SCB->VTOR`), application jump validation | ⏳ Next Up |
-| **Day 23** | **Watchdog Timers (IWDG / WWDG) & Brown-Out Reset** | Independent vs window watchdog, windowed kicking loops, brown-out voltage trips | ⏳ Upcoming |
+| **[Day 22](./Day-22-Bootloader-And-Vector-Relocation/)** | **Bootloader Fundamentals & Vector Relocation** | Flash dual-banking, vector table offset (`SCB->VTOR`), application jump validation | ✅ Complete (1 Program) |
+| **Day 23** | **Watchdog Timers (IWDG / WWDG) & Brown-Out Reset** | Independent vs window watchdog, windowed kicking loops, brown-out voltage trips | ⏳ Next Up |
 | **Day 24** | **Direct Memory Access (DMA) & Double Buffering** | Ping-pong buffer architectures, DMA transfer complete interrupts, cache coherency | ⏳ Upcoming |
 | **Day 25** | **CAN 2.0B Controller & Automotive Telemetry** | 11-bit vs 29-bit identifiers, bit timing, acceptance filters, bus-off auto recovery | ⏳ Upcoming |
 | **Day 26** | **Low-Power Modes & Power Management** | Sleep / Stop / Standby modes, clock gating, RTC wake-up interrupts | ⏳ Upcoming |
@@ -201,6 +201,12 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 
 ### Day 21 — System Architecture & Safety Interlocks
 1. **`01_break_before_make.c`** — Break-Before-Make Contact Interlocking State Machine. When switching high-power contactors (e.g. Mains to Generator), an uncommanded overlapping arc causes a dead phase-to-phase short. Enforce a 2.0s dead-time delay!
+
+---
+
+
+### Day 22 — Bootloader Fundamentals & Vector Relocation
+1. **`01_bootloader_jump_simulation.c`** — Vector Table Relocation (SCB->VTOR) & Application Jump. Before jumping to user application from bootloader: disable all interrupts, clear pending flags, relocate VTOR, and load Application MSP.
 
 ---
 
