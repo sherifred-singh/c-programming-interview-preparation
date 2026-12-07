@@ -55,8 +55,8 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 | Module | Topic Focus | Key Concepts & Hardware Insights | Status |
 | :---: | :--- | :--- | :---: |
 | **[Day 22](./Day-22-Bootloader-And-Vector-Relocation/)** | **Bootloader Fundamentals & Vector Relocation** | Flash dual-banking, vector table offset (`SCB->VTOR`), application jump validation | ✅ Complete (1 Program) |
-| **Day 23** | **Watchdog Timers (IWDG / WWDG) & Brown-Out Reset** | Independent vs window watchdog, windowed kicking loops, brown-out voltage trips | ⏳ Next Up |
-| **Day 24** | **Direct Memory Access (DMA) & Double Buffering** | Ping-pong buffer architectures, DMA transfer complete interrupts, cache coherency | ⏳ Upcoming |
+| **[Day 23](./Day-23-Watchdogs-And-Brownout-Reset/)** | **Watchdog Timers & Brown-Out Reset (BOR)** | Independent vs window watchdog, windowed kicking loops, brown-out voltage trips | ✅ Complete (1 Program) |
+| **Day 24** | **Direct Memory Access (DMA) & Double Buffering** | Ping-pong buffer architectures, DMA transfer complete interrupts, cache coherency | ⏳ Next Up |
 | **Day 25** | **CAN 2.0B Controller & Automotive Telemetry** | 11-bit vs 29-bit identifiers, bit timing, acceptance filters, bus-off auto recovery | ⏳ Upcoming |
 | **Day 26** | **Low-Power Modes & Power Management** | Sleep / Stop / Standby modes, clock gating, RTC wake-up interrupts | ⏳ Upcoming |
 | **Day 27** | **Data Integrity & Checksum Engines** | Fast lookup-table CRC-32, modular arithmetic check, anti-tampering checksums | ⏳ Upcoming |
@@ -207,6 +207,12 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 
 ### Day 22 — Bootloader Fundamentals & Vector Relocation
 1. **`01_bootloader_jump_simulation.c`** — Vector Table Relocation (SCB->VTOR) & Application Jump. Before jumping to user application from bootloader: disable all interrupts, clear pending flags, relocate VTOR, and load Application MSP.
+
+---
+
+
+### Day 23 — Watchdog Timers & Brown-Out Reset (BOR)
+1. **`01_window_watchdog_simulator.c`** — Window Watchdog (WWDG) Timing Window Validation. An independent watchdog only catches deadlocks (too late). A window watchdog catches software running too fast (erratic branch or loop skip).
 
 ---
 
