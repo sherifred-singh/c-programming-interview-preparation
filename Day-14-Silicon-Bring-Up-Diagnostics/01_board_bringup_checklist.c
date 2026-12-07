@@ -1,36 +1,65 @@
 /*
  * ============================================================================
- * Problem: 5-Step Hardware Board Bring-Up Sequence
+ * Problem: 5-Step Hardware Board Bring-Up Diagnostics (Threshold Validated)
  * ============================================================================
  */
 
 #include <stdio.h>
+#include <stdint.h>
 #include <stdbool.h>
+#include <stddef.h>
+#include <assert.h>
+
+#define MIN_COLD_OHMS     10000U
+#define MAX_STANDBY_MA    50U
+#define EXPECTED_HSE_KHZ  8000U
+#define CORTEX_M4_IDCODE  0x2BA01477U
 
 typedef struct {
     bool visual_microscope_pass;
-    bool cold_resistance_ok;      /* > 10 kOhm VDD to GND */
-    bool current_limit_50ma_safe; /* Consumes < 50mA */
-    bool crystal_osc_verified;    /* Clock frequency verified on scope */
-    bool swd_debugger_locked;     /* SWD IDCODE read */
+    uint32_t vdd_to_gnd_ohms;
+    uint32_t standby_current_ma;
+    uint32_t hse_measured_khz;
+    uint32_t swd_idcode;
 } board_bringup_t;
 
 static bool verify_board_health(const board_bringup_t *check)
 {
-    if (!check->visual_microscope_pass) { printf("FAIL: Solder bridge or polarity reverse detected!\n"); return false; }
-    if (!check->cold_resistance_ok)      { printf("FAIL: Short circuit detected on VDD rail!\n"); return false; }
-    if (!check->current_limit_50ma_safe) { printf("FAIL: Excessive current draw (>50mA)!\n"); return false; }
-    if (!check->crystal_osc_verified)    { printf("FAIL: Oscillator not oscillating!\n"); return false; }
-    if (!check->swd_debugger_locked)     { printf("FAIL: SWD cannot read MCU IDCODE!\n"); return false; }
+    if (NULL == check) {
+        return false;
+    }
+    if (!check->visual_microscope_pass) {
+        return false;
+    }
+    if (check->vdd_to_gnd_ohms < MIN_COLD_OHMS) {
+        return false; /* Short circuit on VDD rail */
+    }
+    if (check->standby_current_ma >= MAX_STANDBY_MA) {
+        return false; /* Excessive current draw */
+    }
+    if ((check->hse_measured_khz < (EXPECTED_HSE_KHZ - 10U)) ||
+        (check->hse_measured_khz > (EXPECTED_HSE_KHZ + 10U))) {
+        return false; /* Crystal out of tolerance */
+    }
+    if (check->swd_idcode != CORTEX_M4_IDCODE) {
+        return false; /* SWD communication failed */
+    }
     return true;
 }
 
 int main(void)
 {
     printf("=== Day 14: 5-Step Silicon Bring-Up Diagnostics ===\n\n");
-    board_bringup_t board = {true, true, true, true, true};
-    if (verify_board_health(&board)) {
-        printf("SUCCESS: Board Bring-Up Complete. Ready for Firmware Flashing!\n");
-    }
+
+    board_bringup_t good_board = { true, 45000U, 18U, 8000U, CORTEX_M4_IDCODE };
+    assert(verify_board_health(&good_board));
+    printf("1. Healthy board passed all 5 threshold checks.\n");
+
+    board_bringup_t shorted_board = good_board;
+    shorted_board.vdd_to_gnd_ohms = 12U;
+    assert(!verify_board_health(&shorted_board));
+    assert(!verify_board_health(NULL));
+    printf("2. Shorted VDD rail (12 Ohm) and NULL pointer rejected.\n");
+
     return 0;
 }

@@ -9,7 +9,7 @@
 #include <stdbool.h>
 
 #define IS_POWER_OF_TWO(n)  (((n) > 0U) && (((n) & ((n) - 1U)) == 0U))
-#define ISOLATE_LOWEST_BIT(n) ((n) & -(int32_t)(n))
+#define ISOLATE_LOWEST_BIT(n) ((n) & (~(n) + 1U))
 
 static uint32_t fast_bswap32(uint32_t x)
 {
