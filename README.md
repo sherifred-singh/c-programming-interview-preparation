@@ -56,8 +56,8 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 | :---: | :--- | :--- | :---: |
 | **[Day 22](./Day-22-Bootloader-And-Vector-Relocation/)** | **Bootloader Fundamentals & Vector Relocation** | Flash dual-banking, vector table offset (`SCB->VTOR`), application jump validation | ✅ Complete (1 Program) |
 | **[Day 23](./Day-23-Watchdogs-And-Brownout-Reset/)** | **Watchdog Timers & Brown-Out Reset (BOR)** | Independent vs window watchdog, windowed kicking loops, brown-out voltage trips | ✅ Complete (1 Program) |
-| **Day 24** | **Direct Memory Access (DMA) & Double Buffering** | Ping-pong buffer architectures, DMA transfer complete interrupts, cache coherency | ⏳ Next Up |
-| **Day 25** | **CAN 2.0B Controller & Automotive Telemetry** | 11-bit vs 29-bit identifiers, bit timing, acceptance filters, bus-off auto recovery | ⏳ Upcoming |
+| **[Day 24](./Day-24-DMA-Ping-Pong-Buffering/)** | **Direct Memory Access (DMA) & Double Buffering** | Ping-pong buffer architectures, DMA transfer complete interrupts, cache coherency | ✅ Complete (1 Program) |
+| **Day 25** | **CAN 2.0B Controller & Automotive Telemetry** | 11-bit vs 29-bit identifiers, bit timing, acceptance filters, bus-off auto recovery | ⏳ Next Up |
 | **Day 26** | **Low-Power Modes & Power Management** | Sleep / Stop / Standby modes, clock gating, RTC wake-up interrupts | ⏳ Upcoming |
 | **Day 27** | **Data Integrity & Checksum Engines** | Fast lookup-table CRC-32, modular arithmetic check, anti-tampering checksums | ⏳ Upcoming |
 | **Day 28** | **Defensive Programming & MISRA-C Safety** | Mandatory type sizes, side-effect avoidance, pointer aliasing, defensive assertions | ⏳ Upcoming |
@@ -213,6 +213,12 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 
 ### Day 23 — Watchdog Timers & Brown-Out Reset (BOR)
 1. **`01_window_watchdog_simulator.c`** — Window Watchdog (WWDG) Timing Window Validation. An independent watchdog only catches deadlocks (too late). A window watchdog catches software running too fast (erratic branch or loop skip).
+
+---
+
+
+### Day 24 — Direct Memory Access (DMA) & Double Buffering
+1. **`01_ping_pong_dma.c`** — Ping-Pong Double Buffering Data Engine. Double buffering eliminates data corruption and CPU busy-wait loops during high-speed ADC sampling or audio processing.
 
 ---
 
