@@ -57,8 +57,8 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 | **[Day 22](./Day-22-Bootloader-And-Vector-Relocation/)** | **Bootloader Fundamentals & Vector Relocation** | Flash dual-banking, vector table offset (`SCB->VTOR`), application jump validation | ✅ Complete (1 Program) |
 | **[Day 23](./Day-23-Watchdogs-And-Brownout-Reset/)** | **Watchdog Timers & Brown-Out Reset (BOR)** | Independent vs window watchdog, windowed kicking loops, brown-out voltage trips | ✅ Complete (1 Program) |
 | **[Day 24](./Day-24-DMA-Ping-Pong-Buffering/)** | **Direct Memory Access (DMA) & Double Buffering** | Ping-pong buffer architectures, DMA transfer complete interrupts, cache coherency | ✅ Complete (1 Program) |
-| **Day 25** | **CAN 2.0B Controller & Automotive Telemetry** | 11-bit vs 29-bit identifiers, bit timing, acceptance filters, bus-off auto recovery | ⏳ Next Up |
-| **Day 26** | **Low-Power Modes & Power Management** | Sleep / Stop / Standby modes, clock gating, RTC wake-up interrupts | ⏳ Upcoming |
+| **[Day 25](./Day-25-CAN-Bus-Acceptance-Filtering/)** | **CAN 2.0B Controller & Automotive Telemetry** | 11-bit vs 29-bit identifiers, bit timing, acceptance filters, bus-off auto recovery | ✅ Complete (1 Program) |
+| **Day 26** | **Low-Power Modes & Power Management** | Sleep / Stop / Standby modes, clock gating, RTC wake-up interrupts | ⏳ Next Up |
 | **Day 27** | **Data Integrity & Checksum Engines** | Fast lookup-table CRC-32, modular arithmetic check, anti-tampering checksums | ⏳ Upcoming |
 | **Day 28** | **Defensive Programming & MISRA-C Safety** | Mandatory type sizes, side-effect avoidance, pointer aliasing, defensive assertions | ⏳ Upcoming |
 | **Day 29** | **Live Coding Simulation: Telemetry Packet Engine** | Full 30-minute end-to-end coding test: frame builder, CRC calculation, UART dispatch | ⏳ Upcoming |
@@ -219,6 +219,12 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 
 ### Day 24 — Direct Memory Access (DMA) & Double Buffering
 1. **`01_ping_pong_dma.c`** — Ping-Pong Double Buffering Data Engine. Double buffering eliminates data corruption and CPU busy-wait loops during high-speed ADC sampling or audio processing.
+
+---
+
+
+### Day 25 — CAN 2.0B Controller & Automotive Telemetry
+1. **`01_can_filter_mask.c`** — Hardware CAN Acceptance Filter & Mask Logic Simulator. Hardware acceptance filtering ensures only relevant CAN packets wake up or interrupt the MCU, saving significant CPU load on high-traffic buses.
 
 ---
 
