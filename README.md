@@ -58,8 +58,8 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 | **[Day 23](./Day-23-Watchdogs-And-Brownout-Reset/)** | **Watchdog Timers & Brown-Out Reset (BOR)** | Independent vs window watchdog, windowed kicking loops, brown-out voltage trips | ✅ Complete (1 Program) |
 | **[Day 24](./Day-24-DMA-Ping-Pong-Buffering/)** | **Direct Memory Access (DMA) & Double Buffering** | Ping-pong buffer architectures, DMA transfer complete interrupts, cache coherency | ✅ Complete (1 Program) |
 | **[Day 25](./Day-25-CAN-Bus-Acceptance-Filtering/)** | **CAN 2.0B Controller & Automotive Telemetry** | 11-bit vs 29-bit identifiers, bit timing, acceptance filters, bus-off auto recovery | ✅ Complete (1 Program) |
-| **Day 26** | **Low-Power Modes & Power Management** | Sleep / Stop / Standby modes, clock gating, RTC wake-up interrupts | ⏳ Next Up |
-| **Day 27** | **Data Integrity & Checksum Engines** | Fast lookup-table CRC-32, modular arithmetic check, anti-tampering checksums | ⏳ Upcoming |
+| **[Day 26](./Day-26-Low-Power-Modes-And-Wakeup/)** | **Low-Power Modes & Power Management** | Sleep / Stop / Standby modes, clock gating, RTC wake-up interrupts | ✅ Complete (1 Program) |
+| **Day 27** | **Data Integrity & Checksum Engines** | Fast lookup-table CRC-32, modular arithmetic check, anti-tampering checksums | ⏳ Next Up |
 | **Day 28** | **Defensive Programming & MISRA-C Safety** | Mandatory type sizes, side-effect avoidance, pointer aliasing, defensive assertions | ⏳ Upcoming |
 | **Day 29** | **Live Coding Simulation: Telemetry Packet Engine** | Full 30-minute end-to-end coding test: frame builder, CRC calculation, UART dispatch | ⏳ Upcoming |
 | **Day 30** | **30-Day Master Capstone & Cheatsheet** | Complete consolidated embedded interview revision package and quick reference | ⏳ Upcoming |
@@ -225,6 +225,12 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 
 ### Day 25 — CAN 2.0B Controller & Automotive Telemetry
 1. **`01_can_filter_mask.c`** — Hardware CAN Acceptance Filter & Mask Logic Simulator. Hardware acceptance filtering ensures only relevant CAN packets wake up or interrupt the MCU, saving significant CPU load on high-traffic buses.
+
+---
+
+
+### Day 26 — Low-Power Modes & Power Management
+1. **`01_low_power_manager.c`** — Low-Power Architecture (Sleep vs Stop vs Standby). In Stop mode, high-speed clocks are gated, but SRAM and registers are preserved. Standby mode shuts off SRAM (equivalent to cold boot on wake).
 
 ---
 
