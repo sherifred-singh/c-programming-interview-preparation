@@ -59,8 +59,8 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 | **[Day 24](./Day-24-DMA-Ping-Pong-Buffering/)** | **Direct Memory Access (DMA) & Double Buffering** | Ping-pong buffer architectures, DMA transfer complete interrupts, cache coherency | ✅ Complete (1 Program) |
 | **[Day 25](./Day-25-CAN-Bus-Acceptance-Filtering/)** | **CAN 2.0B Controller & Automotive Telemetry** | 11-bit vs 29-bit identifiers, bit timing, acceptance filters, bus-off auto recovery | ✅ Complete (1 Program) |
 | **[Day 26](./Day-26-Low-Power-Modes-And-Wakeup/)** | **Low-Power Modes & Power Management** | Sleep / Stop / Standby modes, clock gating, RTC wake-up interrupts | ✅ Complete (1 Program) |
-| **Day 27** | **Data Integrity & Checksum Engines** | Fast lookup-table CRC-32, modular arithmetic check, anti-tampering checksums | ⏳ Next Up |
-| **Day 28** | **Defensive Programming & MISRA-C Safety** | Mandatory type sizes, side-effect avoidance, pointer aliasing, defensive assertions | ⏳ Upcoming |
+| **[Day 27](./Day-27-Data-Integrity-CRC32-Checksums/)** | **Data Integrity & Checksum Engines** | Fast lookup-table CRC-32, modular arithmetic check, anti-tampering checksums | ✅ Complete (1 Program) |
+| **Day 28** | **Defensive Programming & MISRA-C Safety** | Mandatory type sizes, side-effect avoidance, pointer aliasing, defensive assertions | ⏳ Next Up |
 | **Day 29** | **Live Coding Simulation: Telemetry Packet Engine** | Full 30-minute end-to-end coding test: frame builder, CRC calculation, UART dispatch | ⏳ Upcoming |
 | **Day 30** | **30-Day Master Capstone & Cheatsheet** | Complete consolidated embedded interview revision package and quick reference | ⏳ Upcoming |
 
@@ -231,6 +231,12 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 
 ### Day 26 — Low-Power Modes & Power Management
 1. **`01_low_power_manager.c`** — Low-Power Architecture (Sleep vs Stop vs Standby). In Stop mode, high-speed clocks are gated, but SRAM and registers are preserved. Standby mode shuts off SRAM (equivalent to cold boot on wake).
+
+---
+
+
+### Day 27 — Data Integrity & Checksum Engines
+1. **`01_crc32_fast.c`** — IEEE 802.3 CRC-32 Calculation for Flash Memory Integrity. Hardware CRC engines in ARM Cortex-M compute 32-bit CRC in 1 CPU cycle per word. Software bitwise CRC is essential for portable fallback.
 
 ---
 
