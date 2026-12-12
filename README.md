@@ -60,8 +60,8 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 | **[Day 25](./Day-25-CAN-Bus-Acceptance-Filtering/)** | **CAN 2.0B Controller & Automotive Telemetry** | 11-bit vs 29-bit identifiers, bit timing, acceptance filters, bus-off auto recovery | ✅ Complete (1 Program) |
 | **[Day 26](./Day-26-Low-Power-Modes-And-Wakeup/)** | **Low-Power Modes & Power Management** | Sleep / Stop / Standby modes, clock gating, RTC wake-up interrupts | ✅ Complete (1 Program) |
 | **[Day 27](./Day-27-Data-Integrity-CRC32-Checksums/)** | **Data Integrity & Checksum Engines** | Fast lookup-table CRC-32, modular arithmetic check, anti-tampering checksums | ✅ Complete (1 Program) |
-| **Day 28** | **Defensive Programming & MISRA-C Safety** | Mandatory type sizes, side-effect avoidance, pointer aliasing, defensive assertions | ⏳ Next Up |
-| **Day 29** | **Live Coding Simulation: Telemetry Packet Engine** | Full 30-minute end-to-end coding test: frame builder, CRC calculation, UART dispatch | ⏳ Upcoming |
+| **[Day 28](./Day-28-MISRA-C-Safety-Defensive-Coding/)** | **Defensive Programming & MISRA-C Safety** | Mandatory type sizes, side-effect avoidance, pointer aliasing, defensive assertions | ✅ Complete (1 Program) |
+| **Day 29** | **Live Coding Simulation: Telemetry Packet Engine** | Full 30-minute end-to-end coding test: frame builder, CRC calculation, UART dispatch | ⏳ Next Up |
 | **Day 30** | **30-Day Master Capstone & Cheatsheet** | Complete consolidated embedded interview revision package and quick reference | ⏳ Upcoming |
 
 ---
@@ -237,6 +237,12 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 
 ### Day 27 — Data Integrity & Checksum Engines
 1. **`01_crc32_fast.c`** — IEEE 802.3 CRC-32 Calculation for Flash Memory Integrity. Hardware CRC engines in ARM Cortex-M compute 32-bit CRC in 1 CPU cycle per word. Software bitwise CRC is essential for portable fallback.
+
+---
+
+
+### Day 28 — Defensive Programming & MISRA-C Safety
+1. **`01_misra_defensive_rules.c`** — MISRA-C Compliance Patterns in Firmware. MISRA-C Rule 17.2 forbids recursion; Rule 11.4 forbids arbitrary pointer casting without explicit alignment and type safety.
 
 ---
 
