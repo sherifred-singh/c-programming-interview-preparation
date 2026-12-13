@@ -61,8 +61,8 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 | **[Day 26](./Day-26-Low-Power-Modes-And-Wakeup/)** | **Low-Power Modes & Power Management** | Sleep / Stop / Standby modes, clock gating, RTC wake-up interrupts | ✅ Complete (1 Program) |
 | **[Day 27](./Day-27-Data-Integrity-CRC32-Checksums/)** | **Data Integrity & Checksum Engines** | Fast lookup-table CRC-32, modular arithmetic check, anti-tampering checksums | ✅ Complete (1 Program) |
 | **[Day 28](./Day-28-MISRA-C-Safety-Defensive-Coding/)** | **Defensive Programming & MISRA-C Safety** | Mandatory type sizes, side-effect avoidance, pointer aliasing, defensive assertions | ✅ Complete (1 Program) |
-| **Day 29** | **Live Coding Simulation: Telemetry Packet Engine** | Full 30-minute end-to-end coding test: frame builder, CRC calculation, UART dispatch | ⏳ Next Up |
-| **Day 30** | **30-Day Master Capstone & Cheatsheet** | Complete consolidated embedded interview revision package and quick reference | ⏳ Upcoming |
+| **[Day 29](./Day-29-Live-Coding-Telemetry-Packet-Engine/)** | **Live Coding Simulation: Telemetry Packet Engine** | Full 30-minute end-to-end coding test: frame builder, CRC calculation, UART dispatch | ✅ Complete (1 Program) |
+| **Day 30** | **30-Day Master Capstone & Cheatsheet** | Complete consolidated embedded interview revision package and quick reference | ⏳ Next Up |
 
 ---
 
@@ -243,6 +243,12 @@ Firmware and embedded systems interviews evaluate foundational C knowledge with 
 
 ### Day 28 — Defensive Programming & MISRA-C Safety
 1. **`01_misra_defensive_rules.c`** — MISRA-C Compliance Patterns in Firmware. MISRA-C Rule 17.2 forbids recursion; Rule 11.4 forbids arbitrary pointer casting without explicit alignment and type safety.
+
+---
+
+
+### Day 29 — Live Coding Simulation: Telemetry Packet Engine
+1. **`01_telemetry_engine.c`** — Full Telemetry Frame Encoder & Decoder Simulation. Senior technical interview coding rounds test full-stack ability: structuring a protocol header, calculating CRC, handling corrupt frames, and decoding safely.
 
 ---
 
